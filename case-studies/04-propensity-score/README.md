@@ -1,4 +1,4 @@
-# Case Study 04 — Propensity Score Matching
+# Case Study 04: Propensity Score Matching
 
 **Method:** 1-NN propensity score matching with caliper, IPW, and AIPW (doubly-robust).
 **Question:** *We can't randomize who installs the mobile app. Did app installation actually drive higher spend, or are app installers just inherently more engaged users?*
@@ -7,7 +7,7 @@
 
 ## TL;DR
 
-On 5,000 simulated e-commerce users where the true effect of app install is +$50 in annual spend, the **naive comparison** of installers vs non-installers reads ≈ +$95 — almost 2× too high — because installers are already heavier, premium, younger users. PSM, IPW, and AIPW all recover ATT within ±$5 of the truth and reduce average covariate imbalance (|SMD|) from ~0.5 to <0.1.
+On 5,000 simulated e-commerce users where the true effect of app install is +$50 in annual spend, the naive comparison of installers vs non-installers reads ≈ +$95. That is almost 2× too high, because installers are already heavier, premium, younger users. PSM, IPW, and AIPW all recover ATT within ±$5 of the truth and reduce average covariate imbalance (|SMD|) from ~0.5 to <0.1.
 
 ## Business framing
 
@@ -17,7 +17,7 @@ Most "did feature X cause outcome Y?" questions at large tech companies aren't e
 - *Did sellers who used the new dashboard ship faster?* (proactive sellers self-select)
 - *Did Premium subscribers watch more after the algorithm change?* (Premium status is endogenous)
 
-The naive answer is almost always wrong. Propensity methods give you a defensible, transparent way to adjust for **observed** confounders — and a principled way to argue about which unobserved ones could plausibly overturn the result (sensitivity analysis).
+The naive answer is almost always wrong. Propensity methods give you a defensible, transparent way to adjust for **observed** confounders, plus a principled way to argue about which unobserved ones could plausibly overturn the result (sensitivity analysis).
 
 What they cannot do: fix unobserved confounding. If something we didn't measure drives both treatment and outcome, no amount of weighting or matching will save us.
 
@@ -35,11 +35,11 @@ Combined with **overlap** (0 < e(x) < 1 everywhere), this lets us identify ATE/A
 
 $$e(x) = P(T=1 \mid X=x)$$
 
-Estimated via logistic regression (could be ML — gradient boosting, etc., but linear logistic is interpretable and well-calibrated for ATE/ATT under correct specification).
+Estimated via logistic regression (it could be an ML model such as gradient boosting, but linear logistic is interpretable and well-calibrated for ATE/ATT under correct specification).
 
 ### 2. Matching
 
-For each treated unit, find its nearest control on the **logit propensity** (not raw e — logit is symmetric and has constant variance). Apply a **caliper** of 0.2 × SD(logit e) (Rosenbaum-Rubin convention) — drop treated units that have no control within caliper distance.
+For each treated unit, find its nearest control on the **logit propensity** (not raw e, because logit is symmetric and has constant variance). Apply a **caliper** of 0.2 × SD(logit e) (Rosenbaum-Rubin convention) and drop treated units that have no control within caliper distance.
 
 ATT = mean of (Y_treated - Y_matched_control) across pairs.
 
@@ -51,7 +51,7 @@ $$\hat{\text{ATT}}_{IPW} = \frac{1}{n_t} \sum_i \left[ T_i Y_i - (1 - T_i) \frac
 
 $$\hat{\text{ATT}}_{AIPW} = \frac{1}{n_t} \sum_i \left[ T_i (Y_i - \hat\mu_0(X_i)) - (1 - T_i) \frac{e(X_i)}{1 - e(X_i)} (Y_i - \hat\mu_0(X_i)) \right]$$
 
-Consistent if **either** the propensity model or the outcome model $\hat\mu_0$ is correct. This is the modern default — a small free hedge against misspecification.
+Consistent if **either** the propensity model or the outcome model $\hat\mu_0$ is correct. This is the modern default: a small, free hedge against misspecification.
 
 ### 5. Sensitivity to unmeasured confounding
 
@@ -87,13 +87,13 @@ g_star = rosenbaum_gamma_threshold(diffs, alpha=0.05, alternative="greater")
 bounds = rosenbaum_wilcoxon_bounds(diffs, gammas=[1.0, 1.25, 1.5, 2.0, 3.0])
 ```
 
-Reporting pattern to hand a PM or legal reviewer: *"The matched ATT is +\$50 (95% CI [\$30, \$70]). The E-value of 2.1 on the CI means an unmeasured confounder would need 2.1-fold associations with both install decision and spend to explain the finding. The matched pairs survive Rosenbaum sensitivity up to $\Gamma^\star = 1.9$ — i.e., hidden confounders could almost double the within-pair odds of installation before we'd fail to detect a positive effect."*
+Reporting pattern to hand a PM or legal reviewer: *"The matched ATT is +\$50 (95% CI [\$30, \$70]). The E-value of 2.1 on the CI means an unmeasured confounder would need 2.1-fold associations with both install decision and spend to explain the finding. The matched pairs survive Rosenbaum sensitivity up to $\Gamma^\star = 1.9$. In other words, hidden confounders could almost double the within-pair odds of installation before we'd fail to detect a positive effect."*
 
 ## How to reproduce
 
 ```bash
 cd case-studies/04-propensity-score
-python src/run.py                 # simulated panel — recovers +$50 ATT
+python src/run.py                 # simulated panel; recovers +$50 ATT
 python lalonde/run_lalonde.py     # real-data LaLonde 1986 replication
 ```
 
@@ -116,7 +116,7 @@ Covariate balance:
 days_since_signup           0.05         0.01
 ```
 
-### Real-data replication — LaLonde (1986)
+### Real-data replication: LaLonde (1986)
 
 See [`lalonde/`](lalonde/) for the canonical observational-causal benchmark:
 the NSW job-training experiment + Dehejia-Wahba CPS controls. Validates that
@@ -140,7 +140,7 @@ naive estimator is catastrophically wrong (~−$8,500).
 2. **Double ML / TMLE.** Use cross-fitted gradient boosting for both propensity and outcome models (Chernozhukov et al. 2018). Better small-sample properties than naive AIPW.
 3. **Variable-ratio matching.** 1-NN is wasteful when controls are abundant. k-NN or full matching uses more controls per treated unit.
 4. **Genetic matching / Mahalanobis matching** for guarantees on covariate balance regardless of propensity model.
-5. **Real-data replication.** [LaLonde 1986](https://users.nber.org/~rdehejia/data/.nswdata2.html) job training data is the canonical PSM benchmark — testing here would be honest.
+5. **Real-data replication.** [LaLonde 1986](https://users.nber.org/~rdehejia/data/.nswdata2.html) job training data is the canonical PSM benchmark. Testing here would be honest.
 
 ## References
 

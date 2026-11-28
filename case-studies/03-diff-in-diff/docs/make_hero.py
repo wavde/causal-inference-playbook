@@ -41,7 +41,7 @@ def main() -> None:
     ax.set_xlabel("Event time (periods from treatment)")
     ax.set_ylabel("DiD coefficient")
     ax.set_title(
-        f"Case 03 — Event-study DiD\n"
+        f"Case 03: Event-study DiD\n"
         f"Flat pre-trends (parallel-trends F-test p={result.parallel_trends_pvalue:.2f}), "
         f"~+2.5 unit jump at t=0"
     )

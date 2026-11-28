@@ -300,7 +300,7 @@ def cs_staggered_att(
 
     point_gt = _cs_group_time_point_estimates(wide, cohorts, periods)
     if not point_gt:
-        raise ValueError("No identifiable (g, t) cells — check cohort/period coding.")
+        raise ValueError("No identifiable (g, t) cells. Check cohort/period coding.")
 
     rng = np.random.default_rng(seed)
     units = wide[unit].to_numpy()

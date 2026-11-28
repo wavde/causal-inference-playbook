@@ -1,5 +1,5 @@
 """
-LaLonde (1986) replication — the canonical observational-causal benchmark.
+LaLonde (1986) replication, the canonical observational-causal benchmark.
 
 Pipeline
 --------
@@ -118,7 +118,7 @@ def main() -> None:
     print(" - Naive is badly negative: CPS controls earn far more than program")
     print("   participants in 1978, so uncorrected differences are misleading.")
     print(" - PSM / IPW / AIPW should land within a few hundred dollars of the")
-    print("   experimental benchmark when covariates are sufficient — exactly")
+    print("   experimental benchmark when covariates are sufficient. This is exactly")
     print("   the failure mode LaLonde highlighted and Dehejia-Wahba repaired.")
 
 

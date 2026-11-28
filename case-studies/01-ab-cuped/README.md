@@ -1,4 +1,4 @@
-# Case Study 01 — A/B Test with CUPED Variance Reduction
+# Case Study 01: A/B Test with CUPED Variance Reduction
 
 **Method:** Regression-adjusted A/B analysis using a pre-experiment covariate.
 **Paper:** Deng, Xu, Kohavi, Walker (2013), *Improving the Sensitivity of Online Controlled Experiments by Utilizing Pre-Experiment Data.*
@@ -7,11 +7,11 @@
 
 ## TL;DR
 
-On a simulated streaming A/B test (N=20,000, true effect = +3 minutes watched), CUPED cut the standard error of the treatment effect by ~30% — equivalent to roughly **2× more statistical power for free**, just by using pre-experiment engagement as a covariate.
+On a simulated streaming A/B test (N=20,000, true effect = +3 minutes watched), CUPED cut the standard error of the treatment effect by ~30%. That is roughly **2× more statistical power for free**, just from using pre-experiment engagement as a covariate.
 
 ## Business framing
 
-At companies like Netflix, YouTube, or Spotify, most treatment effects of interest are **small** (0.5%–2% lifts on core engagement metrics). With tens of millions of users, those effects are detectable — but every week of experiment time is expensive, and experiments block the release pipeline behind them.
+At companies like Netflix, YouTube, or Spotify, most treatment effects of interest are small (0.5%-2% lifts on core engagement metrics). With tens of millions of users, those effects are detectable, but every week of experiment time is expensive, and experiments block the release pipeline behind them.
 
 Variance reduction is the cheapest lever you have. It doesn't change the estimand; it just shrinks the confidence interval around it.
 
@@ -31,10 +31,10 @@ Run a standard two-sample test on $Y^{\text{cuped}}$ to get the treatment effect
 
 Before an experiment launches, the question is almost always *"how long do we need to run?"* Case 01 ships a small planning helper in `src/power.py`:
 
-- `required_n_per_arm(mde, sigma, rho, alpha, power)` — classical two-sample sample-size formula, scaled by $(1 - \rho^2)$ when a CUPED covariate is available.
-- `mde_at_n(n_per_arm, sigma, rho, alpha, power)` — the inverse question: at your planned N, what MDE can you detect?
-- `cuped_power_summary(...)` — side-by-side of naive vs CUPED required N + the absolute/percent saving.
-- `mde_vs_rho(...)` / `plot_mde_vs_rho(...)` — sweep $\rho$ to show the shrinking MDE curve that anchors the conversation with PMs ("every +0.1 in pre-period correlation buys us X more sensitivity").
+- `required_n_per_arm(mde, sigma, rho, alpha, power)`: the classical two-sample sample-size formula, scaled by $(1 - \rho^2)$ when a CUPED covariate is available.
+- `mde_at_n(n_per_arm, sigma, rho, alpha, power)` answers the inverse question. At your planned N, what MDE can you detect?
+- `cuped_power_summary(...)` puts naive and CUPED required N side by side, plus the absolute/percent saving.
+- `mde_vs_rho(...)` / `plot_mde_vs_rho(...)` sweep $\rho$ to show the shrinking MDE curve that anchors the conversation with PMs ("every +0.1 in pre-period correlation buys us X more sensitivity").
 
 ```python
 from power import cuped_power_summary, plot_mde_vs_rho
@@ -48,7 +48,7 @@ plot_mde_vs_rho(n_per_arm=5000, sigma=1.0)
 plt.savefig("mde_vs_rho.png")
 ```
 
-Rule of thumb: CUPED at $\rho = 0.7$ cuts required sample size by about **50%**, at $\rho = 0.8$ by about **65%**. If the pre-period covariate has $\rho < 0.3$ the savings aren't worth the plumbing.
+Rule of thumb: CUPED at $\rho = 0.7$ cuts required sample size by about 50%, at $\rho = 0.8$ by about 65%. If the pre-period covariate has $\rho < 0.3$ the savings aren't worth the plumbing.
 
 ## How to reproduce
 
@@ -66,7 +66,7 @@ With the default seed, the script prints the naive Welch result, the CUPED resul
 | Naive Welch t-test | ~0.37 |
 | CUPED (θ ≈ 0.70) | ~0.26 |
 
-- **Point estimates agree** between the two methods (they estimate the same ATE — CUPED is just lower-variance).
+- **Point estimates agree** between the two methods (they estimate the same ATE; CUPED just has lower variance).
 - **Standard error drops by ~30%** with ρ ≈ 0.7, matching the theoretical `√(1 - ρ²) ≈ 0.71`.
 - **Sample-size equivalent: ~2×.** The same decision could be made with half as many users, or equivalently in half the time.
 
@@ -76,7 +76,7 @@ Cross-seed unbiasedness is exercised in `tests/test_cuped.py::test_cuped_unbiase
 
 | Scenario | CUPED useful? |
 |----------|---------------|
-| Pre-covariate strongly correlated with outcome (ρ > 0.5) | ✅ Yes — big wins |
+| Pre-covariate strongly correlated with outcome (ρ > 0.5) | ✅ Yes, big wins |
 | No pre-period data available (new users) | ❌ Theta = 0, no gain |
 | Binary or very skewed outcomes | ⚠️ Marginal; consider stratification instead |
 | Novelty effects (pre-period not representative) | ⚠️ Bias risk if correlation breaks down |

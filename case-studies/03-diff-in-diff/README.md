@@ -1,4 +1,4 @@
-# Case Study 03 — Difference-in-Differences
+# Case Study 03: Difference-in-Differences
 
 **Method:** Two-way fixed-effects DiD + event-study with parallel-trends test.
 **Question:** *We rolled out a feature to some markets but not others. How much did it lift our north-star metric, and can I trust the estimate?*
@@ -18,7 +18,7 @@ DiD is the workhorse of "we couldn't randomize but we have a clean before/after 
 - A platform policy change that hits some sellers but not others
 - A new product surface that's region-locked at launch
 
-The key assumption is **parallel trends**: in the absence of treatment, the outcome in treated and control units would have evolved on parallel paths. You can't prove this — but you can put it under stress with leads and pre-trend tests.
+The key assumption is **parallel trends**: in the absence of treatment, the outcome in treated and control units would have evolved on parallel paths. You can't prove this, but you can put it under stress with leads and pre-trend tests.
 
 ## Method
 
@@ -26,7 +26,7 @@ The key assumption is **parallel trends**: in the absence of treatment, the outc
 
 $$Y_{it} = \alpha_i + \gamma_t + \tau\,(\text{Treated}_i \times \text{Post}_t) + \varepsilon_{it}$$
 
-The coefficient $\hat\tau$ is the ATT, identified under parallel trends (and no-anticipation). Standard errors are **clustered by unit** — failing to cluster is the most common DiD inference mistake (Bertrand-Duflo-Mullainathan 2004).
+The coefficient $\hat\tau$ is the ATT, identified under parallel trends (and no-anticipation). Standard errors are **clustered by unit**. Failing to cluster is the most common DiD inference mistake (Bertrand-Duflo-Mullainathan 2004).
 
 ### Event study
 
@@ -40,9 +40,9 @@ $$Y_{it} = \alpha_i + \gamma_t + \sum_{k \neq -1} \tau_k \cdot (\text{Treated}_i
 
 ### Caveat on staggered treatment
 
-With **staggered** treatment timing (different units treated at different times), TWFE silently weights some 2x2 contrasts negatively and can produce biased estimates even under parallel trends — see Goodman-Bacon (2021), de Chaisemartin & D'Haultfœuille (2020), Sun & Abraham (2021).
+With **staggered** treatment timing (different units treated at different times), TWFE silently weights some 2x2 contrasts negatively and can produce biased estimates even under parallel trends. See Goodman-Bacon (2021), de Chaisemartin & D'Haultfœuille (2020), and Sun & Abraham (2021).
 
-This case study now ships a simplified Callaway-Sant'Anna (2021)-style estimator for staggered panels — see the next section.
+This case study now ships a simplified Callaway-Sant'Anna (2021)-style estimator for staggered panels, described in the next section.
 
 ### Staggered adoption: Callaway-Sant'Anna (CS), simplified
 
@@ -50,9 +50,9 @@ When different units are treated in different periods *and* treatment effects ar
 
 $$ATT(g, t) = \mathbb{E}[Y_t - Y_{g-1} \mid G = g] - \mathbb{E}[Y_t - Y_{g-1} \mid \text{never treated}]$$
 
-Each $ATT(g, t)$ is a clean 2x2 DiD — treated cohort $g$ vs never-treated, with baseline $g-1$. No already-treated unit ever serves as a control for a later-treated unit, so there are no forbidden comparisons. Inference comes from a **unit cluster bootstrap** (`n_bootstrap=500` by default).
+Each $ATT(g, t)$ is a clean 2x2 DiD: treated cohort $g$ vs never-treated, with baseline $g-1$. No already-treated unit ever serves as a control for a later-treated unit, so there are no forbidden comparisons. Inference comes from a **unit cluster bootstrap** (`n_bootstrap=500` by default).
 
-> **Scope.** This is the *unconditional, never-treated* version of CS. It does **not** implement the not-yet-treated control group, covariate conditioning (doubly-robust / IPW), or analytical influence-function standard errors that the full Callaway-Sant'Anna method and the `did` R package provide. It captures the core idea — clean group-time 2x2 contrasts that avoid TWFE's forbidden comparisons — not the complete estimator.
+> **Scope.** This is the *unconditional, never-treated* version of CS. It does **not** implement the not-yet-treated control group, covariate conditioning (doubly-robust / IPW), or analytical influence-function standard errors that the full Callaway-Sant'Anna method and the `did` R package provide. It captures the core idea (clean group-time 2x2 contrasts that avoid TWFE's forbidden comparisons), not the complete estimator.
 
 ```python
 from did import cs_staggered_att
@@ -100,7 +100,7 @@ Parallel-trends F-test p-value: 0.0001   # leads test correctly rejects
 |---|---|
 | Single treatment date, multiple treated + control units, parallel pre-trends | ✅ Ideal |
 | Many small treatment effects across many time periods | ✅ Event study reveals dynamics |
-| Staggered rollout (different units treated at different times) | ⚠️ TWFE biased — use Callaway-Sant'Anna |
+| Staggered rollout (different units treated at different times) | ⚠️ TWFE biased; use Callaway-Sant'Anna |
 | Treatment correlated with pre-trends | ❌ Parallel-trends fails. Consider SC, matching, or controls |
 | One treated unit | ❌ Use synthetic control instead |
 | Anticipation (units change behavior before treatment) | ⚠️ Bias toward 0 if forward-looking |

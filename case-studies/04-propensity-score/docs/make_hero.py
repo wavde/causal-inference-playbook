@@ -46,7 +46,7 @@ def main() -> None:
     axes[1].grid(True, alpha=0.3)
 
     fig.suptitle(
-        "Case 04 — Propensity score weighting rebalances treated and control",
+        "Case 04: Propensity score weighting rebalances treated and control",
         fontsize=12, y=1.02,
     )
     fig.tight_layout()

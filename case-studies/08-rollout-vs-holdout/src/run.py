@@ -113,7 +113,7 @@ def results_md(res: dict, n_reps: int, path: Path) -> None:
         for k, label in ESTIMANDS.items():
             if k not in draws:
                 lines.append(f"| {SHAPES[s_key][0]} | {d_name} | {label} | {truth[k]:+.4f} "
-                             "| — | — | — | — | — |")
+                             "| - | - | - | - | - |")
                 continue
             a = draws[k]
             lines.append(
@@ -139,7 +139,7 @@ def results_md(res: dict, n_reps: int, path: Path) -> None:
     for (s_key, d_name), (_, draws) in res.items():
         key = "long" if "long" in draws else "short"
         ships = draws[key][:, 4].mean()
-        shape = f"{draws['shape'][:, 3].mean():.1%}" if "shape" in draws else "—"
+        shape = f"{draws['shape'][:, 3].mean():.1%}" if "shape" in draws else "-"
         lines.append(f"| {SHAPES[s_key][0]} | {d_name} | {ships:.1%} | {shape} |")
     lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8", newline="\n")

@@ -6,8 +6,8 @@ Supported Work (NSW) job training experiment.
 ## Why this exists
 
 The simulated PSM example in [`../`](../) validates that the code works under
-known ground truth. This replication validates it against **the real data
-LaLonde used to show classical econometric adjustments fail** — then
+known ground truth. This replication validates it against the real data
+LaLonde used to show classical econometric adjustments fail. It then
 demonstrates that modern PSM / IPW / AIPW recover the experimental benchmark.
 
 ## The setup
@@ -38,8 +38,8 @@ On the observational (NSW-treated + CPS) panel you should see roughly:
 | Experimental target | ≈ **$1,794** | |
 
 Exact numbers depend on the propensity-model specification and the CPS
-comparison sample, and the LaLonde/CPS setup is a genuinely hard problem —
-estimates vary across specifications. The robust, reproducible takeaway is
+comparison sample, and the LaLonde/CPS setup is a genuinely hard problem.
+Estimates vary across specifications. The robust, reproducible takeaway is
 directional: the naive estimate is badly negative (~−$8.5K), while propensity
 adjustment moves the ATT back to a positive, benchmark-comparable magnitude.
 Dehejia-Wahba (1999) and follow-up work discuss how specification-sensitive
@@ -48,14 +48,14 @@ the point estimates are.
 ## Why this matters for a portfolio
 
 - **Real data, not simulation.** The canonical stress test for observational
-  estimators — every senior causal-inference practitioner knows it.
+  estimators. Every senior causal-inference practitioner knows it.
 - **A testable claim.** "Naive is ~$8.5K wrong; propensity adjustment moves
   the ATT back to a positive, benchmark-comparable magnitude."
 - **Narrow, contained scope.** One script, one table, one conclusion.
 
 ## Data source
 
-[Dehejia-Wahba replication files](http://users.nber.org/~rdehejia/nswdata2.html) —
+[Dehejia-Wahba replication files](http://users.nber.org/~rdehejia/nswdata2.html):
 `nswre74_treated.txt`, `nswre74_control.txt`, `cps_controls.txt`.
 
 Files are downloaded on first run and cached in `data/` (gitignored).
@@ -67,4 +67,4 @@ Files are downloaded on first run and cached in `data/` (gitignored).
 - Dehejia, R. & Wahba, S. (1999). *Causal Effects in Nonexperimental Studies:
   Reevaluating the Evaluation of Training Programs.* **JASA**, 94(448).
 - Smith, J. & Todd, P. (2005). *Does Matching Overcome LaLonde's Critique?*
-  **Journal of Econometrics**, 125(1–2).
+  **Journal of Econometrics**, 125(1-2).

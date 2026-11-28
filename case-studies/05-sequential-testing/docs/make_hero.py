@@ -61,7 +61,7 @@ def main() -> None:
     ax.set_xlabel("Sample size per arm")
     ax.set_ylabel("Cumulative Type-I error (%)")
     ax.set_title(
-        f"Case 05 — Naive peeking inflates Type-I to "
+        f"Case 05: Naive peeking inflates Type-I to "
         f"{naive_rej[-1] / n_reps * 100:.0f}% by n={n_max};\n"
         f"mSPRT stays ≤ 5% at every peek"
     )

@@ -47,8 +47,8 @@ def simulate_market(
     Parameters
     ----------
     design
-        ``"user"`` — each user independently assigned T=1 w.p. 0.5 (standard A/B).
-        ``"switchback"`` — each *block* assigned T=1 w.p. 0.5; all users in a
+        ``"user"``: each user independently assigned T=1 w.p. 0.5 (standard A/B).
+        ``"switchback"``: each *block* assigned T=1 w.p. 0.5; all users in a
         block share the same treatment.
     """
     rng = np.random.default_rng(seed)

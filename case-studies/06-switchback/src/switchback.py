@@ -2,11 +2,11 @@
 
 Two estimators, same data:
 
-- ``naive_ab_estimate`` — compare treated vs control users directly. Biased
+- ``naive_ab_estimate`` compares treated vs control users directly. Biased
   upward when there is positive spillover (gamma > 0), because the control
   group in each block is absorbing the negative externality of the treated
   users it shares a block with.
-- ``switchback_estimate`` — aggregate to block means, then compare all-treated
+- ``switchback_estimate`` aggregates to block means, then compares all-treated
   blocks vs all-control blocks. Consistent for the true policy effect
   ``tau - gamma`` under block-level randomization. SEs are computed at the
   block level (one observation per block) so they honor the randomization unit.

@@ -16,7 +16,7 @@ the three questions analysts are asked every week:
 3. "Plot how MDE shrinks as rho grows." -> plot_mde_vs_rho
 
 Everything here is a thin wrapper over the standard two-sample normal
-approximation — we deliberately keep it simple so it can be used for
+approximation. We deliberately keep it simple so it can be used for
 back-of-the-envelope planning conversations.
 """
 

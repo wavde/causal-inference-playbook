@@ -1,4 +1,4 @@
-"""Replicate Abadie, Diamond, Hainmueller (2010) — California Proposition 99.
+"""Replicate Abadie, Diamond, Hainmueller (2010): California Proposition 99.
 
 Data source
 -----------
@@ -41,7 +41,7 @@ TREATED_STATE = "California"
 # States that raised cigarette taxes by $0.50+ or passed major tobacco control
 # measures between 1989-2000, per Abadie (2010) §5, excluded from the donor
 # pool. We keep the dataset's canonical 38-state donor pool and drop nothing
-# additional — the SC solver handles the selection via weights that collapse
+# additional. The SC solver handles the selection via weights that collapse
 # to near-zero for poor matches.
 
 SRC = HERE.parent / "src"
