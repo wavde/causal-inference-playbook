@@ -8,13 +8,13 @@ an unmeasured confounder would have to be to overturn the finding.
 
 Two complementary tools are implemented here:
 
-1. ``e_value`` — VanderWeele & Ding (2017) E-value. The minimum strength of
+1. ``e_value``: VanderWeele & Ding (2017) E-value. The minimum strength of
    association (on the risk-ratio scale) that an unmeasured confounder would
    need with both treatment and outcome to explain away the observed effect.
    For a continuous outcome we use the Chinn / VanderWeele approximation
    via Cohen's d (``d = ATT / sd_outcome``).
 
-2. ``rosenbaum_wilcoxon_bounds`` and ``rosenbaum_gamma_threshold`` —
+2. ``rosenbaum_wilcoxon_bounds`` and ``rosenbaum_gamma_threshold``:
    Rosenbaum (2002) bounds for 1-to-1 matched pairs. We sweep the
    sensitivity parameter Gamma (the odds by which a hidden confounder could
    differentially assign treatment within a matched pair) and report the

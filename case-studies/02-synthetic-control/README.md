@@ -1,4 +1,4 @@
-# Case Study 02 — Synthetic Control
+# Case Study 02: Synthetic Control
 
 **Method:** Abadie, Diamond, Hainmueller (2010) synthetic control.
 **Question:** *What would have happened to subscribers in the country where we raised prices, if we hadn't raised them?*
@@ -21,7 +21,7 @@ For a single treated unit *i=1* and *J* donors, with outcomes $Y_{it}$:
 
 $$\hat w = \arg\min_{w \in \Delta^J}\ \sum_{t=1}^{T_0} \left(Y_{1t} - \sum_{j=2}^{J+1} w_j Y_{jt}\right)^2$$
 
-where $\Delta^J = \{w \ge 0,\ \sum_j w_j = 1\}$ is the simplex. Intuitively, the synthetic control is a **convex combination** of donors — it has to live inside the donor pool, which prevents extrapolation.
+where $\Delta^J = \{w \ge 0,\ \sum_j w_j = 1\}$ is the simplex. Intuitively, the synthetic control is a **convex combination** of donors, so it has to live inside the donor pool, which prevents extrapolation.
 
 Estimated treatment effect in period $t$:
 
@@ -33,12 +33,12 @@ We solve the QP with SLSQP (SciPy). For J ≲ 100 this is fast and reliable.
 
 ## Inference via placebos
 
-Synthetic control has no clean closed-form standard error (you have one treated unit). Abadie's recommendation — used here — is **permutation inference**:
+Synthetic control has no clean closed-form standard error (you have one treated unit). Abadie's recommendation, which we use here, is **permutation inference**:
 
 - **Placebo-in-space.** Re-fit SC pretending each donor is treated. Rank the true treated unit's post/pre RMSPE ratio against the placebo distribution. That rank / (N donors) is the empirical p-value.
 - **Placebo-in-time.** Fit SC pretending treatment began *earlier* than it did (using only real pre-treatment data). A credible design produces ~0 effect in that placebo window.
 
-We also filter placebos with very poor pre-fit (pre-RMSPE > 20× treated's) — standard practice, since those units aren't interpretable as controls.
+We also filter placebos with very poor pre-fit (pre-RMSPE > 20× treated's). This is standard practice, since those units aren't interpretable as controls.
 
 For a confidence interval on the point estimate (rather than just a p-value), the principled choice for SC is Chernozhukov, Wüthrich & Zhu (2021) conformal inference; the placebo permutation shipped above is the textbook approach for a hypothesis test and is what we rely on here.
 
@@ -76,7 +76,7 @@ Replicates Abadie, Diamond, Hainmueller (2010) on the canonical 39-state cigaret
 | Scenario | SC works well? |
 |---|---|
 | One or a few treated units, many donors, rich pre-period | ✅ Ideal |
-| Treated unit is at the edge of the outcome distribution (e.g., largest market) | ❌ No convex combo can match — consider augmented SC or DiD |
+| Treated unit is at the edge of the outcome distribution (e.g., largest market) | ❌ No convex combo can match; consider augmented SC or DiD |
 | Short pre-period (< 10 periods) | ⚠️ Weights overfit noise; inference is weak |
 | Anticipation effects (treatment leaked into pre-period) | ⚠️ Biases weights; shorten pre-window carefully |
 | Heterogeneous treatment (many treated units) | ❌ Use generalized SC / synthetic DiD |
@@ -85,9 +85,9 @@ Replicates Abadie, Diamond, Hainmueller (2010) on the canonical 39-state cigaret
 
 1. **Covariate matching.** The classic Abadie estimator also matches on *pre-treatment covariates* (not just outcome lags) with a V-matrix weighted inner product. Omitted here for clarity; matters when donors have different structural characteristics.
 2. **Augmented SC.** When no convex combination fits, Ben-Michael et al. (2021) blend SC with a bias-correcting outcome model. I'd reach for this on real Netflix-scale data, where subscriber dynamics may be non-stationary.
-3. **Synthetic DiD.** Arkhangelsky et al. (2021) reconciles SC and DiD — allows staggered treatment and multiple treated units.
+3. **Synthetic DiD.** Arkhangelsky et al. (2021) reconciles SC and DiD and allows staggered treatment and multiple treated units.
 4. **Bayesian alternative.** Brodersen et al. (2015) `CausalImpact` treats this as a state-space problem with proper posterior uncertainty rather than permutation inference. Better when you have *one* real event to study and want full uncertainty.
-5. **Real data replication.** Natural next step is the smoking (Abadie 2010) or German reunification (Abadie 2015) dataset — both public.
+5. **Real data replication.** Natural next step is the smoking (Abadie 2010) or German reunification (Abadie 2015) dataset. Both are public.
 
 ## References
 

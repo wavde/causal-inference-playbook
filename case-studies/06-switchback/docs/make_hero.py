@@ -59,7 +59,7 @@ def main() -> None:
 
     axes[0].set_ylabel("Estimated effect (95% CI)")
     fig.suptitle(
-        "Case 06 — 200 replications: naive A/B is confidently wrong, "
+        "Case 06: over 200 replications, naive A/B is confidently wrong and "
         "switchback is honest",
         fontsize=12, y=1.02,
     )

@@ -55,7 +55,7 @@ def main() -> None:
     ax.set_xlabel("Year")
     ax.set_ylabel("Cigarette sales (packs/capita/year)")
     ax.set_title(
-        f"Case 02 — Abadie (2010) replication: California vs synthetic control\n"
+        f"Case 02: replicating Abadie (2010), California vs synthetic control\n"
         f"ATT (1989-2000) = {result.att:+.1f} packs/capita/year   "
         f"(published: ~-19)"
     )

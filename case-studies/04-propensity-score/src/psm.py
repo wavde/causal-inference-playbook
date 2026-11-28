@@ -63,7 +63,7 @@ def estimate_propensity(
     """Logistic regression P(T=1 | X). Returns propensity in (0,1).
 
     Covariates are standardized before fitting so the L2 penalty applies on a
-    common scale — without this, raw dollar-scale features (e.g., earnings)
+    common scale. Without this, raw dollar-scale features (e.g., earnings)
     would be penalized far more heavily than indicator covariates, distorting
     the fitted propensities.
     """

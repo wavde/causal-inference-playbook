@@ -19,7 +19,7 @@ All numbers are from [`results.md`](results.md): 1,000 replications of 10,000 us
 
 - **A staggered rollout answers the short-run question very precisely, and only that
   question.** Delaying 40% of users by 2 weeks gives a short-run SE of 0.0175, against 0.0285
-  for a 10% fixed holdout. But nobody is untreated in weeks 6–7, so the long-run effect isn't
+  for a 10% fixed holdout. But nobody is untreated in weeks 6-7, so the long-run effect isn't
   identified.
 - **That makes a staggered rollout ship novelty effects.** When the effect starts at 0.40 per
   adopter and fades 40% a week, the true short-run ITT is +0.0957 and the long-run ITT is
@@ -47,8 +47,8 @@ hybrid only when an early readout is worth roughly a third of the long-run power
 - **Effect:** adopters gain `tau(d)` in week `d` after access. There are four shapes: none,
   flat, learning (grows toward 0.30) and novelty (starts at 0.40 and fades 40% a week).
 - **Estimands:**
-  - the short-run ITT (weeks 0–1 after launch);
-  - the long-run ITT (weeks 6–7);
+  - the short-run ITT (weeks 0-1 after launch);
+  - the long-run ITT (weeks 6-7);
   - their difference, the "shape". The test for it is a DiD of late-minus-early windows between
     users with access since launch and holdout users.
 - **Designs:** all three withhold 10% of post-launch user-weeks.

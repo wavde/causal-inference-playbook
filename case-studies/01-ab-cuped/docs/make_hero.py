@@ -41,7 +41,7 @@ def main() -> None:
     axes[1].hist(y_adj[t == 0], bins=bins_adj, alpha=0.55, color="#1f77b4", label="Control")
     axes[1].hist(y_adj[t == 1], bins=bins_adj, alpha=0.55, color="#d62728", label="Treatment")
     axes[1].set_title(
-        f"CUPED-adjusted (ρ=0.8)\nstd = {y_adj.std():.1f}  —  "
+        f"CUPED-adjusted (ρ=0.8)\nstd = {y_adj.std():.1f}, "
         f"{var_reduction:.0f}% variance reduction"
     )
     axes[1].set_xlabel("Y - θ·(X - mean X)")
@@ -49,7 +49,7 @@ def main() -> None:
     axes[1].grid(True, alpha=0.3)
 
     fig.suptitle(
-        "Case 01 — CUPED soaks up pre-period signal, shrinking variance by ~60%",
+        "Case 01: CUPED soaks up pre-period signal, shrinking variance by ~60%",
         fontsize=12, y=1.02,
     )
     fig.tight_layout()

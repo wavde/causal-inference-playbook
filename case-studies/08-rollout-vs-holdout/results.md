@@ -23,8 +23,8 @@ A dash means the design cannot identify that estimand: without a holdout, no one
 | No effect | Fixed holdout: 10% never get access | Long-run ITT (weeks 6-7) | +0.0000 | +0.0006 | 0.0279 | 0.0284 | 94.8% | 5.2% |
 | No effect | Fixed holdout: 10% never get access | Long minus short | +0.0000 | -0.0002 | 0.0321 | 0.0333 | 95.9% | 4.1% |
 | No effect | Staggered: 40% get access 2 weeks late | Short-run ITT (weeks 0-1) | +0.0000 | -0.0004 | 0.0176 | 0.0174 | 94.5% | 5.5% |
-| No effect | Staggered: 40% get access 2 weeks late | Long-run ITT (weeks 6-7) | +0.0000 | — | — | — | — | — |
-| No effect | Staggered: 40% get access 2 weeks late | Long minus short | +0.0000 | — | — | — | — | — |
+| No effect | Staggered: 40% get access 2 weeks late | Long-run ITT (weeks 6-7) | +0.0000 | - | - | - | - | - |
+| No effect | Staggered: 40% get access 2 weeks late | Long minus short | +0.0000 | - | - | - | - | - |
 | No effect | Hybrid: 20% two weeks late + 5% holdout | Short-run ITT (weeks 0-1) | +0.0000 | +0.0008 | 0.0207 | 0.0197 | 93.6% | 6.4% |
 | No effect | Hybrid: 20% two weeks late + 5% holdout | Long-run ITT (weeks 6-7) | +0.0000 | -0.0005 | 0.0389 | 0.0393 | 95.1% | 4.9% |
 | No effect | Hybrid: 20% two weeks late + 5% holdout | Long minus short | +0.0000 | -0.0002 | 0.0471 | 0.0462 | 94.7% | 5.3% |
@@ -32,8 +32,8 @@ A dash means the design cannot identify that estimand: without a holdout, no one
 | Flat: 0.30 every week | Fixed holdout: 10% never get access | Long-run ITT (weeks 6-7) | +0.0897 | +0.0909 | 0.0279 | 0.0285 | 95.3% | 90.9% |
 | Flat: 0.30 every week | Fixed holdout: 10% never get access | Long minus short | +0.0000 | +0.0014 | 0.0333 | 0.0334 | 95.8% | 4.2% |
 | Flat: 0.30 every week | Staggered: 40% get access 2 weeks late | Short-run ITT (weeks 0-1) | +0.0897 | +0.0901 | 0.0175 | 0.0175 | 95.2% | 99.9% |
-| Flat: 0.30 every week | Staggered: 40% get access 2 weeks late | Long-run ITT (weeks 6-7) | +0.0897 | — | — | — | — | — |
-| Flat: 0.30 every week | Staggered: 40% get access 2 weeks late | Long minus short | +0.0000 | — | — | — | — | — |
+| Flat: 0.30 every week | Staggered: 40% get access 2 weeks late | Long-run ITT (weeks 6-7) | +0.0897 | - | - | - | - | - |
+| Flat: 0.30 every week | Staggered: 40% get access 2 weeks late | Long minus short | +0.0000 | - | - | - | - | - |
 | Flat: 0.30 every week | Hybrid: 20% two weeks late + 5% holdout | Short-run ITT (weeks 0-1) | +0.0897 | +0.0896 | 0.0200 | 0.0198 | 94.3% | 99.5% |
 | Flat: 0.30 every week | Hybrid: 20% two weeks late + 5% holdout | Long-run ITT (weeks 6-7) | +0.0897 | +0.0904 | 0.0389 | 0.0393 | 94.9% | 63.1% |
 | Flat: 0.30 every week | Hybrid: 20% two weeks late + 5% holdout | Long minus short | +0.0000 | +0.0007 | 0.0453 | 0.0461 | 94.7% | 5.3% |
@@ -41,8 +41,8 @@ A dash means the design cannot identify that estimand: without a holdout, no one
 | Learning: grows to 0.30 | Fixed holdout: 10% never get access | Long-run ITT (weeks 6-7) | +0.0877 | +0.0880 | 0.0280 | 0.0284 | 95.7% | 87.5% |
 | Learning: grows to 0.30 | Fixed holdout: 10% never get access | Long minus short | +0.0410 | +0.0415 | 0.0324 | 0.0333 | 95.5% | 22.2% |
 | Learning: grows to 0.30 | Staggered: 40% get access 2 weeks late | Short-run ITT (weeks 0-1) | +0.0466 | +0.0469 | 0.0173 | 0.0174 | 94.7% | 76.4% |
-| Learning: grows to 0.30 | Staggered: 40% get access 2 weeks late | Long-run ITT (weeks 6-7) | +0.0877 | — | — | — | — | — |
-| Learning: grows to 0.30 | Staggered: 40% get access 2 weeks late | Long minus short | +0.0410 | — | — | — | — | — |
+| Learning: grows to 0.30 | Staggered: 40% get access 2 weeks late | Long-run ITT (weeks 6-7) | +0.0877 | - | - | - | - | - |
+| Learning: grows to 0.30 | Staggered: 40% get access 2 weeks late | Long minus short | +0.0410 | - | - | - | - | - |
 | Learning: grows to 0.30 | Hybrid: 20% two weeks late + 5% holdout | Short-run ITT (weeks 0-1) | +0.0466 | +0.0456 | 0.0193 | 0.0197 | 95.2% | 64.6% |
 | Learning: grows to 0.30 | Hybrid: 20% two weeks late + 5% holdout | Long-run ITT (weeks 6-7) | +0.0877 | +0.0881 | 0.0399 | 0.0393 | 95.0% | 62.6% |
 | Learning: grows to 0.30 | Hybrid: 20% two weeks late + 5% holdout | Long minus short | +0.0410 | +0.0411 | 0.0457 | 0.0461 | 95.2% | 13.8% |
@@ -50,8 +50,8 @@ A dash means the design cannot identify that estimand: without a holdout, no one
 | Novelty: 0.40, fades 40% a week | Fixed holdout: 10% never get access | Long-run ITT (weeks 6-7) | +0.0045 | +0.0043 | 0.0287 | 0.0284 | 95.8% | 5.5% |
 | Novelty: 0.40, fades 40% a week | Fixed holdout: 10% never get access | Long minus short | -0.0912 | -0.0911 | 0.0339 | 0.0334 | 94.8% | 76.7% |
 | Novelty: 0.40, fades 40% a week | Staggered: 40% get access 2 weeks late | Short-run ITT (weeks 0-1) | +0.0957 | +0.0959 | 0.0172 | 0.0175 | 95.1% | 100.0% |
-| Novelty: 0.40, fades 40% a week | Staggered: 40% get access 2 weeks late | Long-run ITT (weeks 6-7) | +0.0045 | — | — | — | — | — |
-| Novelty: 0.40, fades 40% a week | Staggered: 40% get access 2 weeks late | Long minus short | -0.0912 | — | — | — | — | — |
+| Novelty: 0.40, fades 40% a week | Staggered: 40% get access 2 weeks late | Long-run ITT (weeks 6-7) | +0.0045 | - | - | - | - | - |
+| Novelty: 0.40, fades 40% a week | Staggered: 40% get access 2 weeks late | Long minus short | -0.0912 | - | - | - | - | - |
 | Novelty: 0.40, fades 40% a week | Hybrid: 20% two weeks late + 5% holdout | Short-run ITT (weeks 0-1) | +0.0957 | +0.0960 | 0.0204 | 0.0198 | 94.2% | 99.7% |
 | Novelty: 0.40, fades 40% a week | Hybrid: 20% two weeks late + 5% holdout | Long-run ITT (weeks 6-7) | +0.0045 | +0.0041 | 0.0384 | 0.0394 | 95.9% | 4.8% |
 | Novelty: 0.40, fades 40% a week | Hybrid: 20% two weeks late + 5% holdout | Long minus short | -0.0912 | -0.0924 | 0.0459 | 0.0464 | 94.3% | 50.5% |
@@ -63,14 +63,14 @@ Each design ships when the estimate it can produce for the longest horizon is si
 | Effect shape | Design | Ships | Flags a change in effect |
 |---|---|---:|---:|
 | No effect | Fixed holdout: 10% never get access | 2.9% | 4.1% |
-| No effect | Staggered: 40% get access 2 weeks late | 2.3% | — |
+| No effect | Staggered: 40% get access 2 weeks late | 2.3% | - |
 | No effect | Hybrid: 20% two weeks late + 5% holdout | 2.6% | 5.3% |
 | Flat: 0.30 every week | Fixed holdout: 10% never get access | 90.9% | 4.2% |
-| Flat: 0.30 every week | Staggered: 40% get access 2 weeks late | 99.9% | — |
+| Flat: 0.30 every week | Staggered: 40% get access 2 weeks late | 99.9% | - |
 | Flat: 0.30 every week | Hybrid: 20% two weeks late + 5% holdout | 63.1% | 5.3% |
 | Learning: grows to 0.30 | Fixed holdout: 10% never get access | 87.5% | 22.2% |
-| Learning: grows to 0.30 | Staggered: 40% get access 2 weeks late | 76.4% | — |
+| Learning: grows to 0.30 | Staggered: 40% get access 2 weeks late | 76.4% | - |
 | Learning: grows to 0.30 | Hybrid: 20% two weeks late + 5% holdout | 62.6% | 13.8% |
 | Novelty: 0.40, fades 40% a week | Fixed holdout: 10% never get access | 4.7% | 76.7% |
-| Novelty: 0.40, fades 40% a week | Staggered: 40% get access 2 weeks late | 100.0% | — |
+| Novelty: 0.40, fades 40% a week | Staggered: 40% get access 2 weeks late | 100.0% | - |
 | Novelty: 0.40, fades 40% a week | Hybrid: 20% two weeks late + 5% holdout | 3.6% | 50.5% |

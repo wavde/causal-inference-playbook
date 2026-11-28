@@ -1,10 +1,10 @@
 """Generate the hero chart shown in README.md.
 
 A 2x2 panel summarizing the four methodological pillars of the playbook:
-  (1) CUPED variance reduction — power gain at fixed sample size.
-  (2) Synthetic control — treated unit vs synthetic counterfactual.
-  (3) Difference-in-differences — event-study coefficients with 95% CIs.
-  (4) Propensity score matching — covariate overlap before vs after weighting.
+  (1) CUPED variance reduction: power gain at fixed sample size.
+  (2) Synthetic control: treated unit vs synthetic counterfactual.
+  (3) Difference-in-differences: event-study coefficients with 95% CIs.
+  (4) Propensity score matching: covariate overlap before vs after weighting.
 
 All data are simulated with a fixed seed so the chart is deterministic.
 
@@ -132,7 +132,7 @@ def main() -> None:
     panel_synth(axes[0, 1])
     panel_did(axes[1, 0])
     panel_psm(axes[1, 1])
-    fig.suptitle("causal-inference-playbook — four methods, four case studies",
+    fig.suptitle("causal-inference-playbook: four methods, four case studies",
                  fontsize=13, y=1.00)
     fig.tight_layout()
     fig.savefig(OUT, dpi=140, bbox_inches="tight")

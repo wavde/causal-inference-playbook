@@ -1,23 +1,23 @@
-# Case Study 05 — Sequential Testing
+# Case Study 05: Sequential Testing
 
-**Method:** Always-valid sequential A/B testing — mSPRT and Pocock alpha-spending.
+**Method:** Always-valid sequential A/B testing with mSPRT and Pocock alpha-spending.
 **Question:** *Why can't I just check the p-value every day and stop the experiment as soon as it's significant?*
 
 ![hero](docs/hero.png)
 
 ## TL;DR
 
-On 500 simulated experiments under H0 (no real effect), checking p-values **once at the end** keeps Type-I error at the nominal 5%. Checking **every 100 users** inflates it to ~30%. Both **mSPRT** and **Pocock** keep it back near 5% — at the cost of a slightly higher detection threshold. Under H1, mSPRT stops in ~40% of the planned horizon when the effect is large, with controlled false positives.
+On 500 simulated experiments under H0 (no real effect), checking p-values once at the end keeps Type-I error at the nominal 5%. Checking every 100 users inflates it to ~30%. Both mSPRT and Pocock keep it back near 5%, at the cost of a slightly higher detection threshold. Under H1, mSPRT stops in ~40% of the planned horizon when the effect is large, with controlled false positives.
 
 ## Business framing
 
-Every PM, founder, and stakeholder will eventually ask: *"Can we just stop the test now? It's already significant."* If you say yes, you're shipping experiments at a 20–30% false-positive rate instead of the 5% you advertised.
+Every PM, founder, and stakeholder will eventually ask: *"Can we just stop the test now? It's already significant."* If you say yes, you're shipping experiments at a 20-30% false-positive rate instead of the 5% you advertised.
 
-Every major experimentation platform (Optimizely, Statsig, Eppo, Netflix's XP) ships some flavor of sequential testing for exactly this reason — it lets stakeholders peek without lying about the error rate.
+Every major experimentation platform (Optimizely, Statsig, Eppo, Netflix's XP) ships some flavor of sequential testing for exactly this reason. It lets stakeholders peek without lying about the error rate.
 
 ## The core problem
 
-Under H0, the standard z-statistic at any single look is N(0,1) — but the **maximum** over many looks isn't. It drifts upward, and you eventually cross any fixed threshold.
+Under H0, the standard z-statistic at any single look is N(0,1), but the **maximum** over many looks isn't. It drifts upward, and you eventually cross any fixed threshold.
 
 | Looks per experiment | Empirical Type-I error at "naive" α=0.05 |
 |---|---|
@@ -63,13 +63,13 @@ Pocock is simpler than mSPRT but you commit to K up front. mSPRT lets you stop l
 
 CUPED (Case Study 01) shrinks variance by subtracting a pre-experiment covariate:
 $\tilde Y = Y - \theta(X - \bar X)$, where $\operatorname{Var}(\tilde Y) \approx (1-\rho^2)\operatorname{Var}(Y)$.
-Running mSPRT on $\tilde Y$ instead of $Y$ cuts the sample size needed to cross the rejection threshold by roughly the same factor — **without sacrificing the always-valid Type-I guarantee**, because CUPED is just a linear re-expression of the outcome under randomization.
+Running mSPRT on $\tilde Y$ instead of $Y$ cuts the sample size needed to cross the rejection threshold by roughly the same factor. It does this without sacrificing the always-valid Type-I guarantee, because CUPED is just a linear re-expression of the outcome under randomization.
 
 Implementation details (`msprt_cuped` in `src/sequential.py`):
 
 - Estimate $\theta$ and $\sigma(\tilde Y)$ on the first look only, then freeze them (so the mSPRT log-likelihood ratio stays a martingale under $H_0$).
 - Use the pooled cross-arm covariance for $\theta$; subtract the pooled $\bar X$.
-- Everything else — stopping rule, tau default, threshold $\log(1/\alpha)$ — is identical to plain mSPRT.
+- Everything else (stopping rule, tau default, threshold $\log(1/\alpha)$) is identical to plain mSPRT.
 
 Empirically, with $\rho = 0.8$ (so $(1 - \rho^2) = 0.36$) and a +0.3 effect, the CUPED-adjusted test stops in under 75% of the plain-mSPRT samples across 40 replications. Under $H_0$, Type-I stays at nominal alpha. Both behaviors are pinned by tests in `tests/test_sequential.py`.
 
