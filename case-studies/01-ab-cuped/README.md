@@ -40,7 +40,7 @@ Before an experiment launches, the question is almost always *"how long do we ne
 from power import cuped_power_summary, plot_mde_vs_rho
 
 cuped_power_summary(mde=0.1, sigma=1.0, rho=0.6)
-# -> {'n_naive_per_arm': 1569, 'n_cuped_per_arm': 1004,
+# -> {'n_naive_per_arm': 1570, 'n_cuped_per_arm': 1005,
 #     'absolute_saving': 565, 'percent_reduction': 0.360, ...}
 
 import matplotlib.pyplot as plt
@@ -63,8 +63,8 @@ With the default seed, the script prints the naive Welch result, the CUPED resul
 
 | Method | SE |
 |--------|----|
-| Naive Welch t-test | ~0.37 |
-| CUPED (θ ≈ 0.70) | ~0.26 |
+| Naive Welch t-test | ~0.57 |
+| CUPED (θ ≈ 0.70) | ~0.41 |
 
 - **Point estimates agree** between the two methods (they estimate the same ATE; CUPED just has lower variance).
 - **Standard error drops by ~30%** with ρ ≈ 0.7, matching the theoretical `√(1 - ρ²) ≈ 0.71`.
@@ -93,5 +93,5 @@ Cross-seed unbiasedness is exercised in `tests/test_cuped.py::test_cuped_unbiase
 ## References
 
 - Deng, Xu, Kohavi, Walker (2013). *KDD.*
-- Kohavi, Tang, Xu (2020). *Trustworthy Online Controlled Experiments.* Chapter 22.
+- Kohavi, Tang, Xu (2020). *Trustworthy Online Controlled Experiments.* Chapter 18.
 - Xie, Aurisset (2016). *Improving the Sensitivity of Online Controlled Experiments: Case Studies at Netflix.*

@@ -70,7 +70,7 @@ print(cs.event_study)      # dynamic effects by relative time (e = t - g)
 print(cs.overall_att)      # equal-weighted ATT across (g, t) cells
 ```
 
-On this DGP, standard TWFE DiD is biased away from the true equal-weighted ATT by 0.5+ units because of the negative-weight problem; the CS estimator recovers each cohort's true effect (1.0, 3.0, 5.0) within ±0.7 and the overall ATT with honest cluster-bootstrap CIs. Unit tests in `tests/test_did.py` pin this down.
+On this DGP the effect grows 0.5 per period, so each cohort's true average post-treatment effect is 4.75, 5.75 and 6.75, and the true equal-weighted ATT across (g, t) cells is 5.53. TWFE DiD returns 4.50, about 1.0 below the truth, because of the negative-weight problem. CS returns cohort averages of 4.99, 6.20 and 6.90 (each within 0.5 of the truth) and an overall ATT of 5.82, 95% CI [5.55, 6.09]; on this seed the bootstrap CI narrowly misses 5.53. Unit tests in `tests/test_did.py` pin down two things: CS recovers each cohort's effect (1.0, 3.0, 5.0) within ±0.7 on a static-effect panel, and TWFE and CS differ by more than 0.5 on this panel.
 
 ## How to reproduce
 
@@ -82,16 +82,39 @@ python src/run.py
 Expected output (seed=0):
 
 ```
+Panel: 30 units x 20 periods  (treated=10)
+
 --- 2x2 DiD ---
-DiD(ATT=+1.96, SE=0.33, 95% CI [+1.31, +2.61], p=0.0000, n_obs=600, n_units=30)
+DiD(ATT=+2.078, SE=0.236, 95% CI [+1.615, +2.541], p=0.0000, n_obs=600, n_units=30)
 
 --- Event study ---
-EventStudy(n_leads_lags=19, parallel_trends p=0.74)
-... (table of 19 dynamic coefficients) ...
+EventStudy(n_leads_lags=19, parallel_trends p=0.4382)
 
---- Same model, with parallel trends VIOLATED ---
-DiD(ATT=+3.5, ...)        # biased upward
-Parallel-trends F-test p-value: 0.0001   # leads test correctly rejects
+ relative_time      coef       se    ci_low  ci_high      p_value
+           -12  0.091357 0.647389 -1.177503 1.360216 8.877788e-01
+           -11  0.604214 0.588853 -0.549917 1.758345 3.048512e-01
+           -10  0.337164 0.525545 -0.692886 1.367214 5.211651e-01
+            -9  0.933859 0.565141 -0.173797 2.041515 9.844579e-02
+            -8  0.321641 0.473937 -0.607258 1.250540 4.973544e-01
+            -7  0.326798 0.547302 -0.745895 1.399491 5.504358e-01
+            -6  0.479547 0.520068 -0.539767 1.498862 3.564839e-01
+            -5  0.605349 0.511679 -0.397524 1.608222 2.367838e-01
+            -4 -0.371209 0.609320 -1.565455 0.823038 5.423804e-01
+            -3  0.332929 0.796250 -1.227693 1.893550 6.758589e-01
+            -2  0.729011 0.421330 -0.096782 1.554803 8.358396e-02
+             0  2.557433 0.501658  1.574200 3.540665 3.433402e-07
+             1  1.850618 0.655927  0.565024 3.136212 4.781800e-03
+             2  2.749058 0.519796  1.730278 3.767839 1.231688e-07
+             3  2.656870 0.645750  1.391224 3.922517 3.881962e-05
+             4  2.456896 0.694314  1.096066 3.817727 4.022624e-04
+             5  3.002730 0.615348  1.796671 4.208789 1.062316e-06
+             6  2.095124 0.592293  0.934250 3.255998 4.042281e-04
+             7  2.183609 0.537912  1.129320 3.237898 4.919591e-05
+
+--- Same model, with parallel trends VIOLATED (diverging trends) ---
+DiD(ATT=+5.078, SE=0.236, 95% CI [+4.615, +5.541], p=0.0000, n_obs=600, n_units=30)
+Parallel-trends F-test p-value: 0.0000
+(Lower p-value => leads are jointly nonzero => PT likely violated.)
 ```
 
 ## When DiD helps (and when it doesn't)
@@ -132,4 +155,4 @@ I built case study 02 (synthetic control) and this one as deliberate complements
 - Goodman-Bacon, A. (2021). *Difference-in-Differences with Variation in Treatment Timing.* J Econometrics.
 - Callaway, B., & Sant'Anna, P. (2021). *Difference-in-Differences with Multiple Time Periods.* J Econometrics.
 - Sun, L., & Abraham, S. (2021). *Estimating Dynamic Treatment Effects in Event Studies.* J Econometrics.
-- Roth, J. (2024). *Pretest with Caution.* AER:Insights.
+- Roth, J. (2022). *Pretest with Caution.* AER:Insights.

@@ -7,7 +7,7 @@
 
 ## TL;DR
 
-On 5,000 simulated e-commerce users where the true effect of app install is +$50 in annual spend, the naive comparison of installers vs non-installers reads ≈ +$95. That is almost 2× too high, because installers are already heavier, premium, younger users. PSM, IPW, and AIPW all recover ATT within ±$5 of the truth and reduce average covariate imbalance (|SMD|) from ~0.5 to <0.1.
+On 5,000 simulated e-commerce users where the true effect of app install is +$50 in annual spend, the naive comparison of installers vs non-installers reads ≈ +$69. That is about 1.4× too high, because installers are already heavier, premium, younger users. PSM, IPW, and AIPW all recover ATT within ±$5 of the truth, and matching cuts average covariate imbalance (mean |SMD|) from ~0.28 to ~0.03.
 
 ## Business framing
 
@@ -69,6 +69,8 @@ E-values are reported for both the point estimate and the CI bound nearest the n
 **Rosenbaum bounds (Rosenbaum, 2002).** For 1-to-1 matched pairs, the sensitivity parameter $\Gamma$ bounds the odds that two matched units with the same $X$ could nevertheless have differential treatment probabilities (because of hidden confounder $U$). We sweep $\Gamma \ge 1$ and report the worst-case one-sided Wilcoxon signed-rank p-value at each level, then solve for the threshold $\Gamma^\star$ at which the result becomes non-significant at $\alpha=0.05$.
 
 ```python
+from psm import psm_att
+from psm_simulate import simulate_observational
 from sensitivity import (
     e_value,
     matched_pair_differences,
@@ -76,18 +78,22 @@ from sensitivity import (
     rosenbaum_wilcoxon_bounds,
 )
 
+X, T, Y, _ = simulate_observational(n=5000, true_effect=50.0, seed=0)
+psm = psm_att(X, T, Y, caliper_sd=0.2, n_bootstrap=300, seed=0)
+
 diffs = matched_pair_differences(X, T, Y, caliper_sd=0.2)
 att = diffs.mean()
 sd_y = Y[T == 0].std(ddof=1)
 
-ev = e_value(att, sd_outcome=sd_y, ci_low=ci_low, ci_high=ci_high)
-# -> EValue(RR=..., point=..., CI=..., scale=continuous ...)
+ev = e_value(att, sd_outcome=sd_y, ci_low=psm.ci_low, ci_high=psm.ci_high)
+# -> EValue(RR=2.775, point=5.00, CI=4.72, scale=continuous (Chinn RR approx))
 
 g_star = rosenbaum_gamma_threshold(diffs, alpha=0.05, alternative="greater")
+# -> 8.88
 bounds = rosenbaum_wilcoxon_bounds(diffs, gammas=[1.0, 1.25, 1.5, 2.0, 3.0])
 ```
 
-Reporting pattern to hand a PM or legal reviewer: *"The matched ATT is +\$50 (95% CI [\$30, \$70]). The E-value of 2.1 on the CI means an unmeasured confounder would need 2.1-fold associations with both install decision and spend to explain the finding. The matched pairs survive Rosenbaum sensitivity up to $\Gamma^\star = 1.9$. In other words, hidden confounders could almost double the within-pair odds of installation before we'd fail to detect a positive effect."*
+Reporting pattern to hand a PM or legal reviewer, with this case's numbers from the snippet above: *"The matched ATT is +\$52 (95% CI [\$50, \$55]). The E-value of 4.7 on the CI means an unmeasured confounder would need 4.7-fold associations with both install decision and spend to explain the finding. The matched pairs survive Rosenbaum sensitivity up to $\Gamma^\star = 8.9$. In other words, hidden confounders could make the within-pair odds of installation almost 9 times higher for one unit than the other before we'd fail to detect a positive effect."*
 
 ## How to reproduce
 
@@ -100,20 +106,20 @@ python lalonde/run_lalonde.py     # real-data LaLonde 1986 replication
 ### Simulated run (seed=0)
 
 ```
-Sample: n=5,000  treated=2,800  true ATT=+50.0
+Sample: n=5,000  treated=2,141  true ATT=+50.0
 
-Naive (treated - control)        : +95.4   (biased)
-psm_1nn(ATT=+49.8, SE=2.0, 95% CI [+45.9, +53.7], matched=2780/2800, caliper_drops=20)
-IPW ATT                          : +50.4
-AIPW (doubly-robust) ATT         : +50.1
+Naive (treated - control)        : +69.36   (biased)
+psm_1nn(ATT=+52.407, SE=1.216, 95% CI [+49.831, +54.660], matched=2136/2141, caliper_drops=5)
+IPW ATT                          : +48.333
+AIPW (doubly-robust) ATT         : +50.832
 
-Covariate balance:
+Covariate balance (SMD; |SMD|<0.1 = balanced):
         covariate  smd_unmatched  smd_matched
-              age          -0.42         0.01
-     prior_orders           0.61         0.02
-   premium_member           0.71         0.00
-     region_score           0.21         0.01
-days_since_signup           0.05         0.01
+              age      -0.338428     0.016297
+     prior_orders       0.410518     0.023134
+   premium_member       0.382032     0.021048
+     region_score       0.155910    -0.019569
+days_since_signup       0.127345    -0.060708
 ```
 
 ### Real-data replication: LaLonde (1986)

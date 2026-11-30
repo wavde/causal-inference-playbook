@@ -14,7 +14,7 @@ Usage
 -----
     python case-studies/02-synthetic-control/california/run_california.py
 
-First run fetches the dataset (~0.1 MB) to ``california/data/smoking.csv``.
+First run fetches the dataset (~60 KB) to ``california/data/smoking.csv``.
 Subsequent runs are fully offline.
 """
 
