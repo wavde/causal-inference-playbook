@@ -7,7 +7,7 @@
 
 ## TL;DR
 
-On a simulated streaming A/B test (N=20,000, true effect = +3 minutes watched), CUPED cut the standard error of the treatment effect by ~30%. That is roughly **2× more statistical power for free**, just from using pre-experiment engagement as a covariate.
+On a simulated streaming A/B test (N=20,000, true effect = +3 minutes watched), CUPED cut the standard error of the treatment effect by 28.5% (the outcome variance by 49%). That is roughly **2× more statistical power for free**, just from using pre-experiment engagement as a covariate.
 
 ## Business framing
 
@@ -67,7 +67,7 @@ With the default seed, the script prints the naive Welch result, the CUPED resul
 | CUPED (θ ≈ 0.70) | ~0.41 |
 
 - **Point estimates agree** between the two methods (they estimate the same ATE; CUPED just has lower variance).
-- **Standard error drops by ~30%** with ρ ≈ 0.7, matching the theoretical `√(1 - ρ²) ≈ 0.71`.
+- **Standard error drops by 28.5%** with ρ ≈ 0.7, matching the theoretical `√(1 - ρ²) ≈ 0.71`.
 - **Sample-size equivalent: ~2×.** The same decision could be made with half as many users, or equivalently in half the time.
 
 Cross-seed unbiasedness is exercised in `tests/test_cuped.py::test_cuped_unbiased_across_seeds`, which averages 100 simulated experiments.

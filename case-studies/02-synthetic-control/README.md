@@ -5,6 +5,8 @@
 
 ![hero](docs/hero.png)
 
+*The chart is the real-data California Proposition 99 replication ([`california/`](california/)), not the simulated panel below: ATT −19.5 packs/capita/year, but its placebo-in-space p is about 0.41, so it is not significant.*
+
 ## TL;DR
 
 On a simulated panel of 20 countries over 30 months (price bump applied to one country after month 20, true effect = −5 subscribers), synthetic control estimates an ATT of −4.0, within ±1 of the truth, with a placebo-in-space empirical p-value ≤ 0.05. The placebo-in-time effect is −0.9: not zero, but under a fifth of the −5 effect.

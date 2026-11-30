@@ -7,7 +7,7 @@
 
 ## TL;DR
 
-On a simulated 30-country × 20-month panel (10 treated countries, true ATT = +2 minutes/DAU), the two-way-FE DiD recovers ATT within ±0.5 with cluster-robust SE. The event study shows pre-treatment leads ≈ 0 (parallel-trends F-test p > 0.05) and post-treatment lags clustered near +2. When parallel trends are deliberately broken, the same estimator returns an inflated effect *and* the leads test correctly rejects.
+On a simulated 30-country × 20-month panel (10 treated countries, true ATT = +2 minutes/DAU), the two-way-FE DiD recovers ATT within ±0.5 with cluster-robust SE. The event study shows pre-treatment leads that are not jointly different from 0 (parallel-trends F-test p = 0.44) and post-treatment lags averaging +2.44 (range +1.85 to +3.00). When parallel trends are deliberately broken, the same estimator returns an inflated effect *and* the leads test correctly rejects.
 
 ## Business framing
 
