@@ -184,7 +184,10 @@ def chart(res: dict, path: Path) -> None:
     ax.set_xlabel("ITT estimate (dashed = truth; bar = middle 95% of replications)")
     ax.set_title("Novelty effect: what each design measures\n(colors as on the left)")
     ax.grid(True, axis="x", alpha=0.3)
-    fig.suptitle("Same 10% of user-weeks withheld, three designs", fontsize=12, y=1.0)
+    shares = {round(d.withheld_share(POP.post), 6) for d in DESIGNS}
+    withheld = (f"Same {shares.pop():.0%} of user-weeks withheld" if len(shares) == 1
+                else "Withheld share: " + ", ".join(f"{s:.0%}" for s in sorted(shares)))
+    fig.suptitle(f"{withheld}, {len(DESIGNS)} designs", fontsize=12, y=1.0)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=130, bbox_inches="tight", metadata={"Software": None})

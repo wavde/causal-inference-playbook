@@ -18,7 +18,7 @@ State-year panel of cigarette sales (packs/person/year) for 39 continental US st
 python case-studies/02-synthetic-control/california/run_california.py
 ```
 
-First run downloads the ~80 KB dataset; subsequent runs are offline.
+First run downloads the ~60 KB dataset; subsequent runs are offline.
 
 ## Results
 
@@ -44,8 +44,8 @@ The point estimate replication is still strong evidence that the method recovers
 ## What this exercise validates
 
 1. **The SLSQP solver in `synthetic_control.py` produces the right weights on real data**, not just simulations.
-2. **The pre-period RMSPE of 1.66 packs/capita is tight** (<2% of the ~100 packs/capita mean), confirming that California had plausible counterfactuals before 1989.
-3. **The 1989 tax had a large, sustained effect** on consumption, compounding from ~8 packs/capita gap in 1989 to ~27 packs/capita by 2000. The placebo-in-space test (p≈0.41 on the loose donor pool, tighter after pre-fit filtering) shows this trajectory is unusual relative to placebo runs, though a 38-state donor pool limits how small the empirical p-value can get.
+2. **The pre-period RMSPE of 1.66 packs/capita is tight** (<2% of California's ~116 packs/capita pre-1989 mean), confirming that California had plausible counterfactuals before 1989.
+3. **The 1989 tax had a large, sustained effect** on consumption, compounding from ~8 packs/capita gap in 1989 to ~27 packs/capita by 2000. The placebo-in-space test does not yet back this up: p≈0.41 on the loose donor pool and ≈0.43 after Abadie's stricter pre-fit filter, so the trajectory is not unusual relative to placebo runs in this outcome-only version (see the caveats above). With 38 donors, the smallest possible empirical p-value is 1/39 ≈ 0.026.
 
 ## References
 

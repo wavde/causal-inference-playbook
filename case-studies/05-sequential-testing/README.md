@@ -7,7 +7,7 @@
 
 ## TL;DR
 
-On 500 simulated experiments under H0 (no real effect), checking p-values once at the end keeps Type-I error at the nominal 5%. Checking every 100 users inflates it to ~30%. Both mSPRT and Pocock keep it back near 5%, at the cost of a slightly higher detection threshold. Under H1, mSPRT stops in ~40% of the planned horizon when the effect is large, with controlled false positives.
+On 500 simulated experiments under H0 (no real effect), checking p-values once at the end keeps Type-I error at the nominal 5%. Checking every 100 users inflates it to ~29%. mSPRT brings it down to 1.2%, well under 5%, so it is conservative here. Pocock with 5 looks lands at 6.4%, within Monte Carlo noise of 5% for 500 runs. Under H1 (a 0.1σ effect), the cost shows up as power: mSPRT detects the effect in 67% of runs and stops at 2,153 of 3,000 users per arm on average (72% of the horizon). Pocock detects it in 95% of runs and stops at 1,615 on average (54%). The fixed-horizon test has 98% power but always uses all 3,000.
 
 ## Business framing
 
@@ -23,9 +23,9 @@ Under H0, the standard z-statistic at any single look is N(0,1), but the **maxim
 |---|---|
 | 1 (fixed horizon) | 0.05 ✅ |
 | 5 | ~0.14 |
-| 30 (peek every ~100 users) | ~0.30 ❌ |
+| 30 (peek every ~100 users) | ~0.29 ❌ |
 
-This case study reproduces all three rows.
+`src/run.py` reproduces rows 1 and 3 (0.050 and 0.288 over 500 simulations). Row 2 is the textbook value for 5 equally spaced looks (Armitage, McPherson & Rowe 1969); `run.py` does not compute it.
 
 ## Methods
 
@@ -54,8 +54,8 @@ If you only want **K equally-spaced looks**, you can use a single per-look criti
 | K | Per-look critical Z |
 |---|---|
 | 1 | 1.96 |
-| 5 | 2.41 |
-| 10 | 2.55 |
+| 5 | 2.42 |
+| 10 | 2.56 |
 
 Pocock is simpler than mSPRT but you commit to K up front. mSPRT lets you stop literally any time.
 
@@ -71,7 +71,7 @@ Implementation details (`msprt_cuped` in `src/sequential.py`):
 - Use the pooled cross-arm covariance for $\theta$; subtract the pooled $\bar X$.
 - Everything else (stopping rule, tau default, threshold $\log(1/\alpha)$) is identical to plain mSPRT.
 
-Empirically, with $\rho = 0.8$ (so $(1 - \rho^2) = 0.36$) and a +0.3 effect, the CUPED-adjusted test stops in under 75% of the plain-mSPRT samples across 40 replications. Under $H_0$, Type-I stays at nominal alpha. Both behaviors are pinned by tests in `tests/test_sequential.py`.
+Empirically, with $\rho = 0.8$ (so $(1 - \rho^2) = 0.36$) and a +0.3 effect, the CUPED-adjusted test stops after about 42% of the plain-mSPRT samples across 40 replications (129 vs 310 users per arm on average). Under $H_0$, Type-I stays at or below nominal alpha (0 of 200 null runs reject). Both behaviors are pinned by tests in `tests/test_sequential.py`, which check for under 75% and at most 10%.
 
 ```python
 from seq_simulate import simulate_stream_with_covariate
@@ -82,8 +82,8 @@ y_t, y_c, x_t, x_c = simulate_stream_with_covariate(
 )
 plain = msprt_sequential_test(y_t, y_c, alpha=0.05)
 cuped = msprt_cuped(y_t, y_c, x_t, x_c, alpha=0.05)
-# plain.stopped_at  ~ 2000
-# cuped.stopped_at  ~ 700
+# plain.stopped_at  -> 450
+# cuped.stopped_at  -> 100
 ```
 
 ## How to reproduce
@@ -96,17 +96,20 @@ python src/run.py
 Expected output:
 
 ```
+Setup: 500 simulated experiments, n_per_arm=3000, alpha=0.05
+
 === Type-I error under H0 (true_effect = 0) ===
                                   rej_rate   mean_stop_n
-  Fixed horizon (1 look)            0.052       3000
-  Naive peeking (every 100 obs)     0.296       1240    <-- INFLATED
-  mSPRT                             0.044       2870    <-- controlled
-  Pocock (K=5 looks)                0.048       2880    <-- controlled
+  Fixed horizon (1 look)            0.050    3000
+  Naive peeking (every 100 obs)     0.288    2360    <-- INFLATED
+  mSPRT                             0.012    2976    <-- controlled
+  Pocock (K=5 looks)                0.064    2893    <-- controlled
 
 === Power & expected stop time under H1 (true_effect = 0.1 sigma) ===
-  Fixed horizon (1 look)            0.610       3000
-  mSPRT                             0.620       2310
-  Pocock (K=5)                      0.580       2510
+                                  rej_rate   mean_stop_n
+  Fixed horizon (1 look)            0.984    3000
+  mSPRT                             0.668    2153
+  Pocock (K=5)                      0.946    1615
 ```
 
 ## When to use what
@@ -134,4 +137,4 @@ Expected output:
 - O'Brien, P., & Fleming, T. (1979). *A Multiple Testing Procedure for Clinical Trials.* Biometrics.
 - Johari, R., Koomen, P., Pekelis, L., & Walsh, D. (2017). *Peeking at A/B Tests: Why It Matters, and What to Do About It.* KDD.
 - Howard, S., Ramdas, A., McAuliffe, J., & Sekhon, J. (2021). *Time-uniform, Nonparametric, Nonasymptotic Confidence Sequences.* Annals of Statistics.
-- Maharaj et al. (2023). *Anytime-Valid Inference for Multinomial Count Data.* (modern extension)
+- Lindon, M., & Malek, A. (2022). *Anytime-Valid Inference for Multinomial Count Data.* NeurIPS. (modern extension)

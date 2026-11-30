@@ -5,9 +5,11 @@
 
 ![hero](docs/hero.png)
 
+*The chart is the real-data California Proposition 99 replication ([`california/`](california/)), not the simulated panel below: ATT −19.5 packs/capita/year, but its placebo-in-space p is about 0.41, so it is not significant.*
+
 ## TL;DR
 
-On a simulated panel of 20 countries over 30 months (price bump applied to one country after month 20, true effect = −5 subscribers), synthetic control recovers ATT within ±1 of the truth, with a placebo-in-space empirical p-value ≤ 0.05 and a near-zero placebo-in-time effect.
+On a simulated panel of 20 countries over 30 months (price bump applied to one country after month 20, true effect = −5 subscribers), synthetic control estimates an ATT of −4.0, within ±1 of the truth, with a placebo-in-space empirical p-value ≤ 0.05. The placebo-in-time effect is −0.9: not zero, but under a fifth of the −5 effect.
 
 ## Business framing
 
@@ -35,7 +37,7 @@ We solve the QP with SLSQP (SciPy). For J ≲ 100 this is fast and reliable.
 
 Synthetic control has no clean closed-form standard error (you have one treated unit). Abadie's recommendation, which we use here, is **permutation inference**:
 
-- **Placebo-in-space.** Re-fit SC pretending each donor is treated. Rank the true treated unit's post/pre RMSPE ratio against the placebo distribution. That rank / (N donors) is the empirical p-value.
+- **Placebo-in-space.** Re-fit SC pretending each donor is treated. Rank the true treated unit's post/pre RMSPE ratio against the placebo distribution. That rank / (N donors + 1), counting the treated unit, is the empirical p-value.
 - **Placebo-in-time.** Fit SC pretending treatment began *earlier* than it did (using only real pre-treatment data). A credible design produces ~0 effect in that placebo window.
 
 We also filter placebos with very poor pre-fit (pre-RMSPE > 20× treated's). This is standard practice, since those units aren't interpretable as controls.
@@ -57,10 +59,10 @@ Expected output (seed=0):
 Panel: 20 units x 30 periods (20 pre, 10 post)
 Treated: country_00   True ATT: -5.00
 
-SyntheticControl(ATT=-4.9, RMSPE pre=0.85 post=5.1 ratio=6.0, top donors: country_14=0.41, country_07=0.28, country_02=0.18, country_11=0.10)
+SyntheticControl(ATT=-4.018, RMSPE pre=0.590 post=4.201 ratio=7.12, top donors: country_06=0.28, country_11=0.20, country_10=0.18, country_08=0.11, country_15=0.08)
 
 Placebo-in-space p-value (RMSPE-ratio rank): 0.050
-Placebo-in-time ATT (should be ~0): -0.2
+Placebo-in-time ATT (should be ~0): -0.915
 ```
 
 ### Real-data replication: California Proposition 99

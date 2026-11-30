@@ -60,7 +60,7 @@ Each case README has its own reproducer command.
 
 ## Out of scope
 
-This repository does not cover structural causal models, instrumental-variable designs, mediation analysis, or Bayesian causal machinery. It also does not ship any production pipeline; the data is simulated or, in the LaLonde case, public.
+This repository does not cover structural causal models, instrumental-variable designs, mediation analysis, or Bayesian causal machinery. It also does not ship any production pipeline; the data is simulated or, in the LaLonde and California Proposition 99 replications, public.
 
 ## References
 
@@ -70,7 +70,7 @@ This repository does not cover structural causal models, instrumental-variable d
 - Goodman-Bacon (2021). Difference-in-differences with variation in treatment timing.
 - Callaway & Sant'Anna (2021). Difference-in-differences with multiple time periods.
 - Rosenbaum & Rubin (1983). The central role of the propensity score.
-- Johari, Pekelis, Walsh (2017). Peeking at A/B tests (mSPRT).
+- Johari, Koomen, Pekelis, Walsh (2017). Peeking at A/B tests (mSPRT).
 - Howard, Ramdas, McAuliffe, Sekhon (2021). Time-uniform confidence sequences.
 
 ## License
