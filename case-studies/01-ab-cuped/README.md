@@ -84,11 +84,13 @@ Cross-seed unbiasedness is exercised in `tests/test_cuped.py::test_cuped_unbiase
 
 ## Limitations & what I'd do next
 
-1. **Single simulation run.** A proper empirical study would repeat this across hundreds of seeds and report the variance-reduction distribution.
+1. **The SE reduction is from one seed.** Bias is already checked across 100 seeds (`test_cuped_unbiased_across_seeds`), but the 28.5% SE cut is a single run. Reporting the distribution of the SE ratio across seeds is still open.
 2. **Homogeneous treatment effect.** In reality, effects are heterogeneous. CUPED still gives unbiased ATE, but combining with CATE estimation (e.g., causal forests) is the richer story.
-3. **Ratio metrics.** Real product metrics (minutes/DAU, revenue/session) are ratios, which introduces a delta-method wrinkle in the variance. Deng, Knoblich, Lu (2018) is the right extension.
+3. **Ratio metrics.** Real product metrics (minutes/DAU, revenue/session) are ratios and need a delta-method variance (Deng, Knoblich, Lu 2018). That estimator lives in [`experiment-toolkit/src/experiment_toolkit/ratio.py`](https://github.com/wavde/experiment-toolkit/blob/main/src/experiment_toolkit/ratio.py); combining it with CUPED in this case is still open.
 4. **Stratified CUPED.** In multi-country rollouts, stratifying $\theta$ by segment can squeeze additional variance reduction.
 5. **Real-data replication.** Next step is porting this to the [Criteo Uplift dataset](https://ailab.criteo.com/criteo-uplift-prediction-dataset/) for a non-simulated demonstration.
+
+CUPED inside a sequential test is already covered: see `msprt_cuped` in [case 05](../05-sequential-testing/).
 
 ## References
 

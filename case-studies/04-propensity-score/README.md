@@ -142,11 +142,11 @@ naive estimator is catastrophically wrong (~−$8,500).
 
 ## Limitations & what I'd do next
 
-1. **Sensitivity analysis.** A causal claim from observational data isn't complete without a Rosenbaum-bounds or E-value calculation: how strong would unobserved confounding need to be to flip the conclusion?
-2. **Double ML / TMLE.** Use cross-fitted gradient boosting for both propensity and outcome models (Chernozhukov et al. 2018). Better small-sample properties than naive AIPW.
-3. **Variable-ratio matching.** 1-NN is wasteful when controls are abundant. k-NN or full matching uses more controls per treated unit.
-4. **Genetic matching / Mahalanobis matching** for guarantees on covariate balance regardless of propensity model.
-5. **Real-data replication.** [LaLonde 1986](https://users.nber.org/~rdehejia/data/.nswdata2.html) job training data is the canonical PSM benchmark. Testing here would be honest.
+1. **Double ML / TMLE.** Use cross-fitted gradient boosting for both propensity and outcome models (Chernozhukov et al. 2018). Better small-sample properties than naive AIPW.
+2. **Variable-ratio matching.** 1-NN is wasteful when controls are abundant. k-NN or full matching uses more controls per treated unit.
+3. **Genetic matching / Mahalanobis matching** for guarantees on covariate balance regardless of propensity model.
+
+Two items from earlier drafts are done: sensitivity analysis (E-value and Rosenbaum bounds, section 5 above and `src/sensitivity.py`) and the real-data LaLonde replication ([`lalonde/`](lalonde/)).
 
 ## References
 

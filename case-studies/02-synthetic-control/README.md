@@ -85,11 +85,11 @@ Replicates Abadie, Diamond, Hainmueller (2010) on the canonical 39-state cigaret
 
 ## Limitations & what I'd do next
 
-1. **Covariate matching.** The classic Abadie estimator also matches on *pre-treatment covariates* (not just outcome lags) with a V-matrix weighted inner product. Omitted here for clarity; matters when donors have different structural characteristics.
+1. **Covariate matching.** The classic Abadie estimator also matches on *pre-treatment covariates* (not just outcome lags) with a V-matrix weighted inner product. Omitted here for clarity; matters when donors have different structural characteristics. It is also the likely reason the California placebo p-value (about 0.41) is far from the paper's 0.026; see [`california/README.md`](california/README.md).
 2. **Augmented SC.** When no convex combination fits, Ben-Michael et al. (2021) blend SC with a bias-correcting outcome model. I'd reach for this on real Netflix-scale data, where subscriber dynamics may be non-stationary.
 3. **Synthetic DiD.** Arkhangelsky et al. (2021) reconciles SC and DiD and allows staggered treatment and multiple treated units.
 4. **Bayesian alternative.** Brodersen et al. (2015) `CausalImpact` treats this as a state-space problem with proper posterior uncertainty rather than permutation inference. Better when you have *one* real event to study and want full uncertainty.
-5. **Real data replication.** Natural next step is the smoking (Abadie 2010) or German reunification (Abadie 2015) dataset. Both are public.
+5. **A second real dataset.** The Abadie (2010) smoking replication already ships in [`california/`](california/). German reunification (Abadie 2015) is the other public benchmark and is not done.
 
 ## References
 

@@ -122,7 +122,7 @@ def main() -> None:
     pval_loose = placebo_pvalue(placebos, TREATED_STATE)
     pval_abadie = placebo_pvalue(placebos, TREATED_STATE, rmspe_cutoff_multiplier=2.24)
     print(f"\nIn-space placebo p-value (20x pre-RMSPE filter): {pval_loose:.3f}")
-    print(f"In-space placebo p-value (Abadie 2010 5x MSPE ≈ 2.24x RMSPE filter): {pval_abadie:.3f}")
+    print(f"In-space placebo p-value (Abadie 2010 5x MSPE ~ 2.24x RMSPE filter): {pval_abadie:.3f}")
 
 
 if __name__ == "__main__":

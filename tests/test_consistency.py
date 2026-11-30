@@ -6,6 +6,7 @@ link or an em/en dash in tracked text fails the build.
 
 from __future__ import annotations
 
+import ast
 import re
 import subprocess
 from pathlib import Path
@@ -63,6 +64,25 @@ def test_no_em_or_en_dashes() -> None:
     hits = [f"{p.relative_to(ROOT)}:{i}" for p in tracked() if p.suffix not in BINARY
             for i, line in enumerate(read(p).splitlines(), 1) if re.search("[\u2013\u2014]", line)]
     assert not hits, f"em/en dashes at {hits}"
+
+
+def test_script_strings_are_ascii() -> None:
+    """Non-ASCII printed text crashes a Windows cp1252 console. Plot labels in docs/ are exempt."""
+    hits = []
+    for path in tracked(".py"):
+        parts = path.relative_to(ROOT).parts
+        if parts[0] not in ("case-studies", "scripts") or "docs" in parts:
+            continue
+        tree = ast.parse(read(path))
+        docstrings = {id(n.body[0].value) for n in ast.walk(tree)
+                      if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef,
+                                        ast.AsyncFunctionDef))
+                      and n.body and isinstance(n.body[0], ast.Expr)
+                      and isinstance(n.body[0].value, ast.Constant)}
+        hits += [f"{path.relative_to(ROOT)}:{n.lineno}" for n in ast.walk(tree)
+                 if isinstance(n, ast.Constant) and isinstance(n.value, str)
+                 and id(n) not in docstrings and not n.value.isascii()]
+    assert not hits, f"non-ASCII string literals at {hits}"
 
 
 def test_relative_links_resolve() -> None:
