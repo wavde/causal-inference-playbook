@@ -127,8 +127,9 @@ Setup: 500 simulated experiments, n_per_arm=3000, alpha=0.05
 1. **Tau choice for mSPRT.** Power depends on how well $\tau$ matches the true effect magnitude. Default $\tau = \hat\sigma$ is a "we expect ~1 sigma effects" prior. For known small lifts (e.g., conversion rate uplift in %), set $\tau$ tighter for more power.
 2. **Sigma estimation bias.** Strictly, the mSPRT martingale property requires *known* $\sigma$. Estimating it on the first look (and freezing) is the standard practical compromise. A fully self-correcting variant uses a confidence sequence on $\sigma$ itself (Howard et al. 2021).
 3. **One-sided & confidence sequences.** This case study only does two-sided rejection. Howard, Ramdas, McAuliffe, Sekhon (2021) construct **always-valid CIs** that flip into rejection regions naturally.
-4. **CUPED + sequential.** The two compose: variance-reduce the outcome with CUPED, then run mSPRT on the adjusted statistic. Combined, you get faster detection AND the freedom to peek.
-5. **Real-data replication.** Replay a published Netflix or Microsoft experiment log and show what mSPRT *would* have decided on each calendar day.
+4. **Real-data replication.** Replay a published Netflix or Microsoft experiment log and show what mSPRT *would* have decided on each calendar day.
+
+CUPED combined with mSPRT, an item in earlier drafts, now ships as `msprt_cuped` (section 4 above).
 
 ## References
 

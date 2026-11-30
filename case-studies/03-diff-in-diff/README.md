@@ -145,8 +145,9 @@ I built case study 02 (synthetic control) and this one as deliberate complements
 1. **Fuller Callaway-Sant'Anna / Sun-Abraham.** The shipped `cs_staggered_att` is the unconditional, never-treated version. Extend it with a not-yet-treated control group, covariate-conditioned (doubly-robust) ATT(g,t), and analytical influence-function standard errors; add Sun-Abraham as an event-study alternative.
 2. **Wild cluster bootstrap.** With few treated clusters (< 30), cluster-robust SEs are anti-conservative. Implement Cameron-Gelbach-Miller (2008) wild bootstrap.
 3. **Triple-difference (DDD).** When parallel trends are suspect within a single market but might hold across a sub-population (e.g., "young vs old users in treated vs control countries"), DDD differences out the within-market trend.
-4. **Visualization.** A proper event-study plot (coef + 95% CI vs relative time, with vertical line at k=0) is the standard reviewer-facing artifact.
-5. **Real-data replication.** The classic Card-Krueger (1994) New Jersey minimum wage data is a small public CSV that's worth a side notebook.
+4. **Real-data replication.** The classic Card-Krueger (1994) New Jersey minimum wage data is a small public CSV that's worth a side notebook.
+
+The event-study plot (coefficients with 95% CIs against relative time, line at the treatment date) already ships as the hero chart; it is built by [`docs/make_hero.py`](docs/make_hero.py).
 
 ## References
 
